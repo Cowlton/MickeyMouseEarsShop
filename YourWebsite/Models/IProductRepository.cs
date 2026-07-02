@@ -5,10 +5,13 @@
         public IEnumerable<Product> GetAllProducts();
         Product GetProduct(int id);
         void UpdateProduct(Product product);
-        public void InsertProduct(Product productToInsert);
-        public IEnumerable<Images> GetImages(Product product);
-        public void AssignPrimaryImage(Product product);
-        public void AssignSecondaryImage(Product product);
+        public int InsertProduct(Product productToInsert);
+        public IEnumerable<Image> GetImages(Product product);
+        public void AssignPrimaryImage(Product product,Image image);
+        public void AssignSecondaryImage(Product product,Image image);
+        public int InsertImage(Image imageToInsert);
+        public void SetImageProductId(Image imageToUpdate, int productid);
+        public void SetProductImages(Product product, int PImageID, int SImageID);
         public void DeleteProduct(Product product);
     }
 }

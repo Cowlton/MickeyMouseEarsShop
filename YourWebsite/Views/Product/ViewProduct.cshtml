@@ -1,0 +1,26 @@
+﻿@using YourWebsite.Controllers
+@model Product
+@{
+    var img = VariableCon.GetImages(@Model);
+}
+<head>
+    <title>View Product</title>
+    <link rel="stylesheet" href="css/ViewProdStyle.css" asp-append-version="true"/>
+</head>
+
+<h3>@Model.Name</h3>
+<div class="container">
+    @foreach (var item in img)
+    {
+        <div class="mySlides fade">
+            <img src="@Url.Content("/Images/" + item.ImageName)" alt="Product image" style="width:100%">
+        </div>
+    }
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+<br>
+@for (int i = 0; i < img.Count(); i++)
+{
+    <span class="dot" onclick="currentSlide(i)"></span>
+}

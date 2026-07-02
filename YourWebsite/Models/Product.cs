@@ -9,10 +9,10 @@
         public int ProductID { get; set; }
         public string Name { get; set; }
         public bool Available { get; set; }
-        public int PrimaryImageId { get; set; }
-        public int SecondaryImageId { get; set; }
+        public int PrimaryImage_Id { get; set; }
+        public int SecondaryImage_Id { get; set; }
         public bool InStock { get; set; }
         public double Price { get; set; }
-        public IEnumerable<Images> Images { get; set; }
+        public IEnumerable<Image> Images { get; set; }
     }
 }

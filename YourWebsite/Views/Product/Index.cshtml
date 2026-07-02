@@ -1,0 +1,63 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+
+@using System.Globalization
+@using MySqlX.XDevAPI.Relational
+@model IEnumerable<Product>
+@{
+    int id;
+    int id2;
+}
+<head>
+    <title>@ViewData["Home"] - shop</title>
+</head>
+
+<div style="align-items: center">
+    <img style="align-items: center" src="/Images/MickeyBanner.jpg" alt="banner">
+</div>
+<div class="Overhead">
+    <a id="newProductLink" class="Right NewProduct" asp-area="" asp-controller="Product" asp-action="AddProduct">Add New Product</a>
+    <butn class="Edit Right" onclick="toggleNewProduct()">Edit</butn>
+</div>
+<h2>Products</h2>
+
+<div class="AllProducts">
+
+@foreach (var product in @Model)
+{
+            var name = "none";
+            if (product.PrimaryImage_Id != 0)
+            {
+                id = product.PrimaryImage_Id;
+                var imageid = VariableCon.IRepository.GetImage(id);
+                name = imageid.ImageName;
+            }
+            
+            var name2 =  name;
+            if (product.SecondaryImage_Id != 0)
+            {
+                id2 = product.SecondaryImage_Id;
+                var imageid2 = VariableCon.IRepository.GetImage(id2);
+                name2 = imageid2.ImageName;
+            }
+            string priceS = product.Price.ToString("N", CultureInfo.CurrentCulture);
+            <div class="Product">
+                <a href="/Product/ViewProduct/@product.ProductID">
+                <img class="ProductImage" src="@Url.Content("/Images/" + name)"
+                     onmouseover="this.src='@Url.Content("/Images/" + name2)'"
+                     onmouseout="this.src='@Url.Content("/Images/" + name)'"
+                     alt="HTML ProductImage">
+                <p>@product.Name</p>
+                </a>
+                <p class="Price">$@priceS</p>
+
+            </div>
+            
+            
+        
+        }
+    
+</div>

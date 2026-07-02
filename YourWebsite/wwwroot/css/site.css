@@ -20,3 +20,177 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.ProductImage{
+  position: relative;
+  overflow: hidden;
+  width: 300px;
+  position-anchor: auto;
+}
+.ProductImage:hover{
+  width: 300px;  
+}
+
+.Product{
+  position-anchor: auto;
+}
+.SecondaryImage{
+  width: 300px;
+  position-anchor: auto;
+  display: none;
+}
+#Price{
+}
+
+.Edit{
+  color: white;
+  background-color: red;
+  border-color: maroon;
+  border-radius: 7px;
+  border-width: 2px;
+  padding: 7px;
+  cursor:pointer;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+.Edit:hover {
+  transform: scale(1.15);
+}
+.Edit:active {
+  transform: scale(0.95);
+}
+
+.NewProduct{
+  color: white;
+  background-color: lightgreen;
+  border-radius: 7px;
+  text-decoration: none;
+  padding: 7px;
+}
+#newProductLink{
+  display: none;
+}
+
+.AllProducts{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.Price{
+  display: flex;
+  font-size: large;
+  font-weight: bold;
+}
+.Overhead{
+  display: flex;
+}
+.Right{
+  margin-left: auto;
+}
+
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+
+.image-wrapper {
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.image-wrapper img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+.remove-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 26px;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.remove-btn:hover {
+  background: darkred;
+}
+
+
+
+/* Sidenav styles */
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+  font-size: 30px;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+.sidenav .closebtn:hover {
+  color: red;
+  font-size: 35px;
+}
+
+#main {
+  transition: margin-left .5s;
+  padding: 16px;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {
+    padding-top: 15px;
+  }
+
+  .sidenav a {
+    font-size: 18px;
+  }
+}
