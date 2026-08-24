@@ -93,10 +93,28 @@ namespace YourWebsite.Controllers
         {
             this._repo = repo;
         }
-        public IActionResult Index()
+        public IActionResult Index(string query)
         {
-            var product = _repo.GetAllProducts();
-            
+            IEnumerable<Product> product;
+
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                var words = query.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                var condensedQuery = string.Concat(words).ToLowerInvariant();
+
+                product = _repo.SearchProducts(query).OrderByDescending(p =>
+                {
+                    var name = p.Name?.ToLowerInvariant() ?? "";
+                    var wordMatches = words.Count(w => name.Contains(w.ToLowerInvariant()));
+                    var letterMatches = condensedQuery.Count(c => name.Contains(c));
+                    return (wordMatches, letterMatches);
+                });
+            }
+            else
+            {
+                product = _repo.GetAllProducts();
+            }
+
             return View(product);
         }
 

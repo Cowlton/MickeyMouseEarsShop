@@ -7,8 +7,22 @@ a.navbar-brand {
   word-break: break-all;
 }
 
-a{
-  color: #818181;
+.Logo{
+  width: 120px;
+  height: 120px;
+  display: block;
+  margin: 0 auto;
+}
+
+.navbar-custom{
+  background-color: #98e698;
+}
+
+.icon{
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  margin-bottom: 14px;
 }
 
 .btn-primary {
@@ -46,11 +60,11 @@ button.accept-policy {
   white-space: nowrap;
   line-height: 60px;
 }
-.split{
-  float: right;
+#Search{
+  color: #e1fae1;
+  background-color: #6cb16c;
+  margin-top: 7px;
 }
-
-
 
 #main {
   transition: margin-left .5s;

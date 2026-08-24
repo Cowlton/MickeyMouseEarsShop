@@ -25,7 +25,12 @@ body {
   position: relative;
   overflow: hidden;
   width: 300px;
+  height: 300px;
   position-anchor: auto;
+  object-fit: cover;
+  
+ border-radius: 5px; 
+ 
 }
 .ProductImage:hover{
   width: 300px;  
@@ -54,10 +59,20 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
-.Edit:hover {
+.EditProduct{
+  width: 40px;
+  height: 40px;
+  margin-top: -5px;
+}
+.ProductEdits{
+  float: right;
+}
+
+
+.IntBtn:hover {
   transform: scale(1.15);
 }
-.Edit:active {
+.IntBtn:active {
   transform: scale(0.95);
 }
 
@@ -137,7 +152,23 @@ body {
   background: darkred;
 }
 
-
+.Product .RemoveProduct{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 26px;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
 
 /* Sidenav styles */
 .sidenav {
@@ -147,7 +178,7 @@ body {
   z-index: 1;
   top: 0;
   left: 0;
-  background-color: #111;
+  background-color: #cbffd8;
   overflow-x: hidden;
   transition: 0.5s;
   padding-top: 60px;
@@ -157,13 +188,13 @@ body {
   padding: 8px 8px 8px 32px;
   text-decoration: none;
   font-size: 25px;
-  color: #818181;
+  color: #4e4e4e;
   display: block;
   transition: 0.3s;
 }
 
 .sidenav a:hover {
-  color: #f1f1f1;
+  color: black;
   font-size: 30px;
 }
 

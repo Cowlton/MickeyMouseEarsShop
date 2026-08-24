@@ -10,7 +10,7 @@
 </head>
 <body>
 <header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <nav class="navbar navbar-custom navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
         <div class="container-fluid">
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -18,27 +18,31 @@
             </button>
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-                    
+
                     <li class="nav-item">
                         <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
                     </li>
-                    
-                    <li class="split Right">
-                         <input type="text" placeholder="Search..">
+                    <li class="Right">
+                        <form asp-controller="Product" asp-action="Index" method="get">
+                            <span>&#128270;</span>
+                            <input name="query" type="text" placeholder="Search.." value="@Context.Request.Query["query"]">
+                        </form>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 </header>
-
+<div style="align-items: center">
+    <img class="Logo" style="align-items: center" src="/Images/FakeLogo.png" alt="banner">
+</div>
 
 <div id="mySidenav" class="sidenav">
     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-    <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-    <a asp-area="" asp-controller="Product" asp-action="Index">Ears</a>
-    <a href="#">About</a>
-    <a href="#">Contact</a>
+    <a asp-area="" asp-controller="Home" asp-action="Index"><img class="icon" src="/Images/Disneyhome.png" alt="Home">Home</a>
+    <a asp-area="" asp-controller="Product" asp-action="Index"><img class="icon" src="/Images/MickeyEarsIcon.png" alt="Ears">Ears</a>
+    <a href="#"><img class="icon" src="/Images/aboutIcon.png" alt="About">About</a>
+    <a href="#"><img class="icon" src="/Images/ContactIcon.png" alt="Contact">Contact</a>
 </div>
 
 <script>

@@ -6,6 +6,7 @@
         Product GetProduct(int id);
         void UpdateProduct(Product product);
         public int InsertProduct(Product productToInsert);
+        public IEnumerable<Product> SearchProducts(string query);
         public IEnumerable<Image> GetImages(Product product);
         public void AssignPrimaryImage(Product product,Image image);
         public void AssignSecondaryImage(Product product,Image image);

@@ -4,7 +4,7 @@
 // Write your JavaScript code.
 function toggleNewProduct() {
     const link = document.getElementById('newProductLink');
-    link.style.display = link.style.display === 'none' ? 'inline' : 'none';
+    link.style.display = link.style.display === 'inline' ? 'none' : 'inline';
 }
 
 // preview image upload
@@ -59,6 +59,7 @@ function addImageToGallery(file) {
 
         const removeBtn = document.createElement('button');
         removeBtn.classList.add('remove-btn');
+        removeBtn.classList.add('IntBtn');
         removeBtn.innerHTML = '&times;';
         removeBtn.title = 'Remove image';
         removeBtn.addEventListener('click', () => {
@@ -127,7 +128,7 @@ function addImageToGallery(file) {
 }
 
 // Handle upload - intercept form submit to send gallery files
-document.querySelector('form').addEventListener('submit', function(e) {
+document.getElementById('uploadForm')?.addEventListener('submit', function(e) {
     e.preventDefault();
 
     const formData = new FormData(this);

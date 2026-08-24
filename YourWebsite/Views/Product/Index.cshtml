@@ -15,12 +15,9 @@
     <title>@ViewData["Home"] - shop</title>
 </head>
 
-<div style="align-items: center">
-    <img style="align-items: center" src="/Images/MickeyBanner.jpg" alt="banner">
-</div>
 <div class="Overhead">
-    <a id="newProductLink" class="Right NewProduct" asp-area="" asp-controller="Product" asp-action="AddProduct">Add New Product</a>
-    <butn class="Edit Right" onclick="toggleNewProduct()">Edit</butn>
+    <a id="newProductLink" class="Right IntBtn NewProduct" asp-area="" asp-controller="Product" asp-action="AddProduct">Add New Product</a>
+    <butn class="Edit IntBtn Right" onclick="toggleNewProduct()">Edit</butn>
 </div>
 <h2>Products</h2>
 
@@ -46,18 +43,18 @@
             string priceS = product.Price.ToString("N", CultureInfo.CurrentCulture);
             <div class="Product">
                 <a href="/Product/ViewProduct/@product.ProductID">
-                <img class="ProductImage" src="@Url.Content("/Images/" + name)"
-                     onmouseover="this.src='@Url.Content("/Images/" + name2)'"
-                     onmouseout="this.src='@Url.Content("/Images/" + name)'"
-                     alt="HTML ProductImage">
-                <p>@product.Name</p>
+                    <img class="ProductImage" src="@Url.Content("/Images/" + name)"
+                         onmouseover="this.src='@Url.Content("/Images/" + name2)'"
+                         onmouseout="this.src='@Url.Content("/Images/" + name)'"
+                         alt="HTML ProductImage">
+                    <p>@product.Name</p>
+                   
                 </a>
-                <p class="Price">$@priceS</p>
-
+                <button class="IntBtn ProductEdits">&times;</button>
+                <img class="EditProduct IntBtn ProductEdits" src="/Images/Edit.png" alt="Edit">
+                <span class="Price">$@priceS</span>
             </div>
             
-            
-        
         }
     
 </div>

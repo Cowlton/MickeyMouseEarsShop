@@ -1,9 +1,7 @@
 ﻿
-@using Microsoft.AspNetCore.Mvc.RazorPages
-@using YourWebsite.Controllers
 @model Product
 <h2>Add New Mickey Mouse Ears!</h2>
-@using (Html.BeginForm("InsertProductToDatabase", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+@using (Html.BeginForm("InsertProductToDatabase", "Product", FormMethod.Post, new { enctype = "multipart/form-data", id = "uploadForm" }))
 {
    
     <input asp-for="ProductID" type="hidden" value="" />
@@ -21,11 +19,11 @@
     
     
     <div>
-        <input type="file" id="imageFiles" accept="image/*" multiple />
+        <input type="file" id="imageFiles" name="imageFiles" accept="image/*" multiple />
     </div>
 
     
-    <div name="imageFiles" class="gallery" id="gallery"></div>
+    <div name="a" class="gallery" id="gallery"></div>
     
    <br>
    <br>

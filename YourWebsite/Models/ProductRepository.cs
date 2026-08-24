@@ -70,6 +70,17 @@ SELECT LAST_INSERT_ID();
                 new { PrimaryImageID = PImageID, SecondaryImageID = SImageID, id = product.ProductID });
         }
 
+        public IEnumerable<Product> SearchProducts(string query)
+        {
+            var words = query.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var conditions = words.Select((w, i) => $"Name LIKE @w{i}");
+            var sql = $"SELECT * FROM PRODUCTS WHERE {string.Join(" OR ", conditions)}";
+            var parameters = new DynamicParameters();
+            for (int i = 0; i < words.Length; i++)
+                parameters.Add($"w{i}", $"%{words[i]}%");
+            return _conn.Query<Product>(sql, parameters);
+        }
+
         public IEnumerable<Image> GetImages(Product product)
         {
             return _conn.Query<Image>("SELECT * From Images WHERE Product_ID = @id;",
