@@ -1,10 +1,4 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-
-
-
-@using System.Globalization
+﻿@using System.Globalization
 @using MySqlX.XDevAPI.Relational
 @model IEnumerable<Product>
 @{
@@ -13,6 +7,7 @@
 }
 <head>
     <title>@ViewData["Home"] - shop</title>
+    <link rel="stylesheet" href="/css/ProductStyle.css" asp-append-version="true" />
 </head>
 
 <div class="Overhead">
@@ -22,39 +17,58 @@
 <h2>Products</h2>
 
 <div class="AllProducts">
-
-@foreach (var product in @Model)
-{
-            var name = "none";
-            if (product.PrimaryImage_Id != 0)
+    @foreach (var product in @Model)
+    {
+        var name = "none";
+        if (product.PrimaryImage_Id != 0)
+        {
+            id = product.PrimaryImage_Id;
+            
+            try
             {
-                id = product.PrimaryImage_Id;
                 var imageid = VariableCon.IRepository.GetImage(id);
                 name = imageid.ImageName;
             }
-            
-            var name2 =  name;
-            if (product.SecondaryImage_Id != 0)
+            catch (Exception e)
             {
-                id2 = product.SecondaryImage_Id;
-                var imageid2 = VariableCon.IRepository.GetImage(id2);
-                name2 = imageid2.ImageName;
+                name = ("none");
             }
-            string priceS = product.Price.ToString("N", CultureInfo.CurrentCulture);
-            <div class="Product">
-                <a href="/Product/ViewProduct/@product.ProductID">
-                    <img class="ProductImage" src="@Url.Content("/Images/" + name)"
-                         onmouseover="this.src='@Url.Content("/Images/" + name2)'"
-                         onmouseout="this.src='@Url.Content("/Images/" + name)'"
-                         alt="HTML ProductImage">
-                    <p>@product.Name</p>
-                   
-                </a>
-                <button class="IntBtn ProductEdits">&times;</button>
-                <img class="EditProduct IntBtn ProductEdits" src="/Images/Edit.png" alt="Edit">
-                <span class="Price">$@priceS</span>
-            </div>
             
         }
-    
+
+        var name2 = name;
+        if (product.SecondaryImage_Id != 0)
+        {
+            id2 = product.SecondaryImage_Id;
+            var imageid2 = VariableCon.IRepository.GetImage(id2);
+            name2 = imageid2.ImageName;
+        }
+
+        string priceS = product.Price.ToString("N", CultureInfo.CurrentCulture);
+        <div class="Product">
+            <a class="_product" style="text-decoration: none" href="/Product/ViewProduct/@product.ProductID">
+                <img class="ProductImage" src="@Url.Content("/Images/" + name)"
+                     onmouseover="this.src='@Url.Content("/Images/" + name2)'"
+                     onmouseout="this.src='@Url.Content("/Images/" + name)'"
+                     alt="HTML ProductImage">
+                <p class="productName" >@product.Name</p>
+            </a>
+            <form asp-controller="Product" asp-action="RemoveProduct" method="post"
+                  new {
+                  enctype="multipart/form-data",
+                  onsubmit="return confirm('Are you sure you want to delete this product?');"
+                  }))>
+                
+                <input type="hidden" name="id" value="@product.ProductID"/>
+                <button type="submit" class="IntBtn ProductEdits deleteButton">&times;</button>
+            </form>
+            
+            
+            <a href="/Product/UpdateProduct/@product.ProductID"><img class="EditProduct IntBtn ProductEdits" src="/Images/Edit.png" alt="Edit"></a>
+            <span id="Price">$@priceS</span>
+        </div>
+
+    }
+
+
 </div>

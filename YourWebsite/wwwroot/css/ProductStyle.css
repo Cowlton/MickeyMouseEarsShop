@@ -1,0 +1,56 @@
+﻿.productName{
+    text-decoration: none;
+    text-align: center;
+    font-size: 20px;
+    color: black;
+}
+.productName:hover{
+    text-decoration: underline;
+    text-decoration-color: skyblue;
+}
+a ._product{
+    text-decoration: none;
+}
+
+.ProductImage{
+    position: relative;
+    overflow: hidden;
+    width: 300px;
+    height: 300px;
+    position-anchor: auto;
+    object-fit: cover;
+
+    border-radius: 5px;
+
+}
+.ProductImage:hover{
+    width: 300px;
+}
+.Product{
+    color: black;
+    position-anchor: auto;
+    text-decoration: none;
+}
+.Product:hover{
+    color: skyblue;
+    text-decoration: underline;
+    #Price:hover{
+        text-align: center;
+        color: black;
+        text-decoration: none;
+    }
+}
+.SecondaryImage{
+    width: 300px;
+    position-anchor: auto;
+    display: none;
+}
+
+#Price{
+    color:black;
+    text-decoration: none;
+}
+#Price:hover{
+    color:black;
+    text-decoration: none;
+}

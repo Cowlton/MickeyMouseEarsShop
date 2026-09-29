@@ -13,10 +13,13 @@ namespace YourWebsite.Models
         }
         public Image GetImage(int id)
         {
-            return _conn.QuerySingle<Image>("SELECT * FROM IMAGES WHERE IMAGEID = @id", new { id = id });
+            return _conn.QuerySingle<Image>("SELECT * FROM IMAGES WHERE IMAGEID = @id", new { id });
         }
-    
 
+        public Image GetImage(string imageName, Product prod )
+        {
+            return _conn.QuerySingle<Image>("SELECT * FROM IMAGES WHERE ImageName = @Name and Product_ID = @id", new { name = imageName, id = prod.ProductID });
+        }
     
     }
 }

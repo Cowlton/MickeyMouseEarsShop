@@ -1,5 +1,11 @@
 ﻿
 @model Product
+
+<head>
+    <title>Create Product</title>
+    <link rel="stylesheet" href="/css/ProductEditor.css" asp-append-version="true" />
+</head>
+
 <h2>Add New Mickey Mouse Ears!</h2>
 @using (Html.BeginForm("InsertProductToDatabase", "Product", FormMethod.Post, new { enctype = "multipart/form-data", id = "uploadForm" }))
 {
@@ -10,13 +16,14 @@
     <input type="text" name="Name" class="form-control" value="" required/>
 
     <label asp-for="Price" class="control-label">Price</label>
-    <span>$</span>
-    <input required type="number" step="0.01" name="Price" class="form-control" placeholder="0.00"/>
-  
+    <br/>
+    <div class="input-wrapper">
+        <span class="currency-symbol">$</span>
+        <input required type="number" step="0.01" name="Price" id="_price" class="form-control currency-input" placeholder="$0.00"/>
+    </div>
     
     <br>
     <br>
-    
     
     <div>
         <input type="file" id="imageFiles" name="imageFiles" accept="image/*" multiple />
@@ -26,10 +33,9 @@
     <div name="a" class="gallery" id="gallery"></div>
     
    <br>
-   <br>
+    <br>
+    
     <input type="submit" value="Create Product" class="btn btn-primary" />
     
 }
-
-        
         

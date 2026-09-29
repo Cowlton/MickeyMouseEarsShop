@@ -21,31 +21,7 @@ body {
   margin-bottom: 60px;
 }
 
-.ProductImage{
-  position: relative;
-  overflow: hidden;
-  width: 300px;
-  height: 300px;
-  position-anchor: auto;
-  object-fit: cover;
-  
- border-radius: 5px; 
- 
-}
-.ProductImage:hover{
-  width: 300px;  
-}
 
-.Product{
-  position-anchor: auto;
-}
-.SecondaryImage{
-  width: 300px;
-  position-anchor: auto;
-  display: none;
-}
-#Price{
-}
 
 .Edit{
   color: white;
@@ -63,6 +39,7 @@ body {
   width: 40px;
   height: 40px;
   margin-top: -5px;
+  display: none;
 }
 .ProductEdits{
   float: right;
@@ -83,7 +60,12 @@ body {
   text-decoration: none;
   padding: 7px;
 }
+
 #newProductLink{
+  display: none;
+}
+
+.deleteButton{
   display: none;
 }
 
@@ -175,7 +157,7 @@ body {
   height: 100%;
   width: 0;
   position: fixed;
-  z-index: 1;
+  z-index: 10;
   top: 0;
   left: 0;
   background-color: #cbffd8;
@@ -224,4 +206,13 @@ body {
   .sidenav a {
     font-size: 18px;
   }
+}
+
+.navbar{
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 4;
 }

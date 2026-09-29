@@ -20,7 +20,7 @@ namespace YourWebsite.Models
 
         public Product GetProduct(int id)
         {
-            return _conn.QuerySingle<Product>("SELECT * FROM PRODUCTS WHERE PRODUCTID = @id", new { id = id });
+            return _conn.QuerySingle<Product>("SELECT * FROM PRODUCTS WHERE PRODUCTID = @id", new { id });
         }
 
         public void UpdateProduct(Product product)
@@ -89,23 +89,52 @@ SELECT LAST_INSERT_ID();
 
         public void AssignPrimaryImage(Product product,Image image)
         {
-            Console.WriteLine("Action Called");
-            Console.WriteLine($"ID : {product.ProductID}");
-            
+            _conn.Execute("UPDATE Images SET IsPrimary = 1 WHERE IMAGEID = @id", new { id = image.imageID });
             _conn.Execute("UPDATE Products SET PrimaryImage_ID = @PrimaryImageID WHERE ProductID = @id",
                 new { PrimaryImageID = image.imageID, id = product.ProductID });
-             
+        }
+        public void AssignPrimaryImage(Product product,int image)
+        {
+            _conn.Execute("UPDATE Images SET IsPrimary = 1 WHERE IMAGEID = @id", new { id = image });
+            _conn.Execute("UPDATE Products SET PrimaryImage_ID = @PrimaryImageID WHERE ProductID = @id",
+                new { PrimaryImageID = image, id = product.ProductID });
         }
 
-        public void AssignSecondaryImage(Product product,Image image)
+        public void ClearPrimaryImage(Product product)
         {
+            _conn.Execute("UPDATE Images SET IsPrimary = 0 WHERE Product_ID = @id AND IsPrimary = 1;", new { id = product.ProductID });
+            Console.WriteLine("Cleared image with id " + product.PrimaryImage_Id);
+        }
+        public void ClearSecondaryImage(Product product)
+        {
+            _conn.Execute("UPDATE Images SET IsSecondary = 0 WHERE Product_ID = @id AND IsSecondary = 1;", new { id = product.ProductID });
+        }
+
+        public void AssignSecondaryImage(Product product, Image image)
+        {
+            _conn.Execute("UPDATE Images SET IsSecondary = 1 WHERE IMAGEID = @id", new { id = image.imageID });
+            
             _conn.Execute("UPDATE Products SET SecondaryImage_ID = @SecondaryImage_ID WHERE ProductID = @id",
                 new { SecondaryImage_ID = image.imageID, id = product.ProductID });
+        } 
+        public void AssignSecondaryImage(Product product,int image)
+        {
+            _conn.Execute("UPDATE Images SET IsSecondary = 1 WHERE IMAGEID = @id", new { id = image });
+            _conn.Execute("UPDATE Products SET SecondaryImage_ID = @SecondaryImage_ID WHERE ProductID = @id",
+                new { SecondaryImage_ID = image, id = product.ProductID });
         }
         public void DeleteProduct(Product product)
         {
-            _conn.Execute("DELETE FROM Image WHERE Product_ID = @id;", new { id = product.ProductID });
+            _conn.Execute("DELETE FROM Images WHERE Product_ID = @id;", new { id = product.ProductID });
             _conn.Execute("DELETE FROM Products WHERE ProductID = @id;", new { id = product.ProductID });
+        }
+        public bool CanDeleteImage(string imageName)
+        {
+            var usage = _conn.Query<Image>(
+                "SELECT * FROM Images WHERE IMAGENAME = @imageName;",
+                new { imageName }
+            );
+            return !usage.Any();
         }
     }
 }
