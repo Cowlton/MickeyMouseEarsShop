@@ -40,8 +40,15 @@
         if (product.SecondaryImage_Id != 0)
         {
             id2 = product.SecondaryImage_Id;
-            var imageid2 = VariableCon.IRepository.GetImage(id2);
-            name2 = imageid2.ImageName;
+            try
+            {
+                var imageid2 = VariableCon.IRepository.GetImage(id2);
+                name2 = imageid2.ImageName;
+            }
+            catch (Exception e)
+            {
+                name = ("none");
+            }
         }
 
         string priceS = product.Price.ToString("N", CultureInfo.CurrentCulture);

@@ -107,7 +107,7 @@ function addImageToGallery(file) {
         const secondaryCheckbox = document.createElement('input');
         secondaryCheckbox.type = 'radio';
         secondaryCheckbox.name = `secondary`;
-        secondaryCheckbox.value = 'true';
+        secondaryCheckbox.value = 'true';0
         secondaryCheckbox.classList.add('secondaryBox');
         secondaryCheckbox.setAttribute('data-type', 'secondary');
    

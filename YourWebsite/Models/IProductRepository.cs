@@ -19,5 +19,6 @@
         public void SetProductImages(Product product, int PImageID, int SImageID);
         public void DeleteProduct(Product product);
         public bool CanDeleteImage(string imageName);
+        public void DeleteImage(int imageName);
     }
 }

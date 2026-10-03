@@ -5,6 +5,7 @@
 <head>
     <title>Update Product</title>
     <link rel="stylesheet" href="/css/ProductEditor.css" asp-append-version="true" />
+    <script src="/js/DeleteImage.js"></script>
 </head>
 
 <h2>Update @Model.Name</h2>
@@ -35,20 +36,23 @@
         {
             <div class="image-wrapper">
                 <img src="@Url.Content("/Images/" + item.ImageName)" alt="Product image" style="width:100%"/>
+               
+                <button type="button" class="remove-btn IntBtn OldImage" data-image-name="@item.imageID">&times;</button>
+                
                 <div class="checkboxes">
                     <label>
-                        <input type="radio" name="primary" value="@item.imageID" datatype="primary" class="primaryBox" checked="@item.IsPrimary"/>
+                        <input required type="radio" name="primary" value="@item.imageID" datatype="primary" class="primaryBox" checked="@item.IsPrimary"/>
                         Primary
                     </label>
                     <label> 
-                        <input type="radio" name="secondary" value="@item.imageID" datatype="secondary" class="secondaryBox" checked="@item.IsSecondary"/>
+                        <input required type="radio" name="secondary" value="@item.imageID" datatype="secondary" class="secondaryBox" checked="@item.IsSecondary"/>
                         Secondary
                     </label>
                 </div>
             </div>
         }
     </div>
-    
+    <input type="hidden" id="imagesToDelete" name="imagesToDelete" value="">
     <br/>
     <br/>
 

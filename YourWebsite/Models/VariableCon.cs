@@ -13,9 +13,14 @@
             return PRepository.GetImages(prod);
         }
 
-        public static Image GetImage(string ImageName, Product prod)
+        public static Image GetImage(string imageName, Product prod)
         {
-            return IRepository.GetImage(ImageName, prod);
+          return IRepository.GetImage(imageName, prod);
         }
+        public static Image GetImage(int imageId)
+        {
+          return IRepository.GetImage(imageId);
+        }
+        
     }
 }

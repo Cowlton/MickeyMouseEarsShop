@@ -213,7 +213,7 @@ namespace YourWebsite.Controllers
             }
             
         }
-
+        
         public Product GetProduct(int id)
         {
             return repo.GetProduct(id);
@@ -224,8 +224,24 @@ namespace YourWebsite.Controllers
             Product product = repo.GetProduct(id);
             return View(product);
         }
-        public async Task<IActionResult> UpdateProductToDatabase(List<IFormFile> imageFiles, Product product, int? primary, int? secondary)
+        public async Task<IActionResult> UpdateProductToDatabase(List<IFormFile> imageFiles, Product product, int? primary, int? secondary, string? imagesToDelete)
         {
+            if (imageFiles != null || imageFiles.Count >= 0)
+            {
+                List<int> imageIDs = imagesToDelete
+                    .Split(',')
+                    .Select(int.Parse)
+                    .ToList();
+                List<string> imageNames = new List<string>();
+                foreach (int imageId in imageIDs)
+                {
+                    var image = VariableCon.GetImage(imageId);
+                    imageNames.Add(image.ImageName);
+                    repo.DeleteImage(image.imageID);
+                }
+                DeleteImages(imageNames);
+            }
+            
             if (primary.HasValue)
             {
                 Console.WriteLine($"Image with ID {primary.Value} needs to be updated to primary");
@@ -251,6 +267,7 @@ namespace YourWebsite.Controllers
             {
                 await Upload(imageFiles,product,false);
             }
+            
             repo.UpdateProduct(product);
             
             return RedirectToAction("ViewProduct", new { id = product.ProductID });

@@ -136,5 +136,10 @@ SELECT LAST_INSERT_ID();
             );
             return !usage.Any();
         }
+
+        public void DeleteImage(int imageName)
+        {
+            _conn.Execute("DELETE FROM Images WHERE IMAGEID = @id;", new { id = imageName });
+        }
     }
 }

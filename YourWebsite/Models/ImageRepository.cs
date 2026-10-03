@@ -18,6 +18,8 @@ namespace YourWebsite.Models
 
         public Image GetImage(string imageName, Product prod )
         {
+            Console.WriteLine($"Product ID = {prod.ProductID}");
+            Console.WriteLine($"imageName Name = {imageName}");
             return _conn.QuerySingle<Image>("SELECT * FROM IMAGES WHERE ImageName = @Name and Product_ID = @id", new { name = imageName, id = prod.ProductID });
         }
     
