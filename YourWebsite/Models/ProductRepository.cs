@@ -141,5 +141,29 @@ SELECT LAST_INSERT_ID();
         {
             _conn.Execute("DELETE FROM Images WHERE IMAGEID = @id;", new { id = imageName });
         }
+
+        public void AssignCategory(Product product, int? categoryId)
+        {
+            if (categoryId != null)
+            {
+                _conn.Execute("UPDATE Products SET CategoryID = @categoryId WHERE ProductID = @id;",new {categoryId, id = product.ProductID});
+            }
+            else
+            {
+                _conn.Execute("UPDATE Products SET CategoryID = null WHERE ProductID = @id;",new {id = product.ProductID});
+            }
+        }
+
+        public IEnumerable<Category> GetCategories()
+        {
+            return _conn.Query<Category>("SELECT * FROM categories;");
+        }
+
+        public IEnumerable<Product> GetProductsInCollection(int categoryId)
+        {
+            return _conn.Query<Product>("SELECT * FROM Products WHERE CategoryID = @categoryId;", new { categoryId });
+        }
+
+       
     }
 }

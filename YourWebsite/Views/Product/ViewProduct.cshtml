@@ -13,22 +13,46 @@
             @foreach (var item in img)
             {
                 <div class="mySlides fade">
-                    <img src="@Url.Content("/Images/" + item.ImageName)" alt="Product image" style="width:100%">
+                    <img src="@Url.Content("/Images/" + item.ImageName)" alt="Product image" class="SlideShowImage" style="width:100%">
                 </div>
             }
             <button class="prev" onclick="plusSlides(-1)">&#10094;</button>
             <button class="next" onclick="plusSlides(1)">&#10095;</button>
         </div>
         <div style="text-align:center">
-        @for (int i = 0; i < img.Count(); i++)
-        {
-            <span class="dot" onclick="currentSlide(@(i+1))"></span>
-        }
+            @for (int i = 0; i < img.Count(); i++)
+            {
+                <span class="dot" onclick="currentSlide(@(i + 1))"></span>
+            }
         </div>
     </div>
     <div class="product-info">
         <h3>@Model.Name</h3>
-        <p class="product-price">$@Model.Price.ToString("N2")</p>
+        <hr class="Line">
+        <p class="product-price">
+            $@Math.Floor(Model.Price)
+            <span class="price-cents">@((Model.Price % 1).ToString(".00"))</span>
+        </p>
+    </div>
+    <div class="BuyingOptions">
+        <p class="product-price">
+            $@Math.Floor(Model.Price)
+            <span class="price-cents">@((Model.Price % 1).ToString(".00"))</span>
+        </p>
+        <p class="stockWarning">Only X left in stock - order soon.</p>
+        <label for="quantity">Quantity:</label>
+        <select id="quantity" name="quantity" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+        <div class="buttons">
+            <button class="AddToCart">Add To Cart</button>
+            <br>
+            <button class="BuyNow">Buy Now</button>
+        </div>
     </div>
 </div>
 

@@ -20,5 +20,6 @@
         public void DeleteProduct(Product product);
         public bool CanDeleteImage(string imageName);
         public void DeleteImage(int imageName);
+        void AssignCategory(Product product, int? categoryId);
     }
 }

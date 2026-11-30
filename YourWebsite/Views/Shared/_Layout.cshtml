@@ -12,24 +12,19 @@
 <header>
     <nav class="navbar navbar-custom navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
         <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-
-                    <li class="nav-item">
-                        <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
-                    </li>
-                    <li class="Right">
-                        <form asp-controller="Product" asp-action="Index" method="get">
-                            <span>&#128270;</span>
-                            <input name="query" type="text" placeholder="Search.." value="@Context.Request.Query["query"]">
-                        </form>
-                    </li>
-                </ul>
+            <div class="nav-item">
+                <span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
             </div>
+            <div class="Right">
+                <form asp-controller="Product" asp-action="Index" method="get">
+                    <span>
+                        <a id="newProductLink" class="IntBtn NewProduct" asp-area="" asp-controller="Product" asp-action="AddProduct">Add New Product</a>
+                        <butn id="editButn" class="Edit IntBtn" onclick="toggleNewProduct()">Edit</butn>
+                    </span>
+                    <input size="15" class="search" name="query" type="text" placeholder="&#128270; Search.." value="@Context.Request.Query["query"]">
+                </form>
+            </div>
+            
         </div>
     </nav>
 </header>
@@ -44,6 +39,7 @@
     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
     <a asp-area="" asp-controller="Home" asp-action="Index"><img class="icon" src="/Images/Disneyhome.png" alt="Home">Home</a>
     <a asp-area="" asp-controller="Product" asp-action="Index"><img class="icon" src="/Images/MickeyEarsIcon.png" alt="Ears">Ears</a>
+    <a asp-area="" asp-controller="Product" asp-action="Collections"><img class="icon" src="/Images/caregorieIcon.png" alt="CategoryIcon">Collections</a>
     <a href="#"><img class="icon" src="/Images/aboutIcon.png" alt="About">About</a>
     <a href="#"><img class="icon" src="/Images/ContactIcon.png" alt="Contact">Contact</a>
 </div>

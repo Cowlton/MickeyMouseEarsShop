@@ -224,9 +224,15 @@ namespace YourWebsite.Controllers
             Product product = repo.GetProduct(id);
             return View(product);
         }
-        public async Task<IActionResult> UpdateProductToDatabase(List<IFormFile> imageFiles, Product product, int? primary, int? secondary, string? imagesToDelete)
+
+        public IActionResult Collections()
         {
-            if (imageFiles != null || imageFiles.Count >= 0)
+            return View();
+        }
+        
+        public async Task<IActionResult> UpdateProductToDatabase(List<IFormFile> imageFiles, Product product, int? primary, int? secondary, string? imagesToDelete, int? categoryId)
+        {
+            if (imagesToDelete != null)
             {
                 List<int> imageIDs = imagesToDelete
                     .Split(',')
@@ -241,6 +247,8 @@ namespace YourWebsite.Controllers
                 }
                 DeleteImages(imageNames);
             }
+            Console.WriteLine(categoryId);
+            repo.AssignCategory(product, categoryId);
             
             if (primary.HasValue)
             {

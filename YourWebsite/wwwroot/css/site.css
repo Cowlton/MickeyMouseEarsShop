@@ -45,20 +45,20 @@ body {
   float: right;
 }
 
-
 .IntBtn:hover {
   transform: scale(1.15);
 }
 .IntBtn:active {
-  transform: scale(0.95);
+  transform: scale(1.1);
 }
 
 .NewProduct{
-  color: white;
-  background-color: lightgreen;
-  border-radius: 7px;
+  color: black;
+  background-color: white;
+  border-radius: 7px 0 0 7px;
   text-decoration: none;
   padding: 7px;
+  margin-right: -7px;
 }
 
 #newProductLink{
@@ -190,7 +190,7 @@ body {
 
 .sidenav .closebtn:hover {
   color: red;
-  font-size: 35px;
+  font-size: 40px;
 }
 
 #main {

@@ -4,8 +4,9 @@
 // Write your JavaScript code.
 function toggleNewProduct() {
     const link = document.getElementById('newProductLink');
+    const button = document.getElementById('editButn');
     link.style.display = link.style.display === 'inline' ? 'none' : 'inline';
-
+    button.style.borderRadius = link.style.display === 'inline' ? '0 7px 7px 0' : '7px';
     const deleteButtons = document.querySelectorAll('.deleteButton');
     for (let i = 0; i < deleteButtons.length; i++) {
         const button = deleteButtons[i];

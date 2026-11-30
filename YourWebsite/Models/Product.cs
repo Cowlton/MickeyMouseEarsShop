@@ -1,4 +1,6 @@
-﻿namespace YourWebsite.Models
+﻿using System.Collections;
+
+namespace YourWebsite.Models
 {
     public class Product
     {
@@ -13,6 +15,7 @@
         public int SecondaryImage_Id { get; set; }
         public bool InStock { get; set; }
         public double Price { get; set; }
+        public int CategoryId { get; set; }
         public IEnumerable<Image> Images { get; set; }
     }
 }

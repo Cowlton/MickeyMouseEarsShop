@@ -9,21 +9,16 @@
     <title>@ViewData["Home"] - shop</title>
     <link rel="stylesheet" href="/css/ProductStyle.css" asp-append-version="true" />
 </head>
-
-<div class="Overhead">
-    <a id="newProductLink" class="Right IntBtn NewProduct" asp-area="" asp-controller="Product" asp-action="AddProduct">Add New Product</a>
-    <butn class="Edit IntBtn Right" onclick="toggleNewProduct()">Edit</butn>
-</div>
 <h2>Products</h2>
 
 <div class="AllProducts">
     @foreach (var product in @Model)
     {
+        //ImageLogic
         var name = "none";
         if (product.PrimaryImage_Id != 0)
         {
             id = product.PrimaryImage_Id;
-            
             try
             {
                 var imageid = VariableCon.IRepository.GetImage(id);
@@ -35,7 +30,6 @@
             }
             
         }
-
         var name2 = name;
         if (product.SecondaryImage_Id != 0)
         {
@@ -50,27 +44,33 @@
                 name = ("none");
             }
         }
-
+        // Product display
         string priceS = product.Price.ToString("N", CultureInfo.CurrentCulture);
-        <div class="Product">
+        <div class="Product ProductBackground">
             <a class="_product" style="text-decoration: none" href="/Product/ViewProduct/@product.ProductID">
-                <img class="ProductImage" src="@Url.Content("/Images/" + name)"
-                     onmouseover="this.src='@Url.Content("/Images/" + name2)'"
-                     onmouseout="this.src='@Url.Content("/Images/" + name)'"
-                     alt="HTML ProductImage">
-                <p class="productName" >@product.Name</p>
+                <div class="ProductImageContainer">
+                    <img class="ProductImage"
+                         src="@Url.Content("/Images/" + name)"
+                         alt="Product Image">
+
+                    <img class="ProductImage HoverImage"
+                         src="@Url.Content("/Images/" + name2)"
+                         alt=""
+                         aria-hidden="true">
+                </div>
+                <p class="productName">@product.Name</p>
             </a>
             <form asp-controller="Product" asp-action="RemoveProduct" method="post"
                   new {
-                  enctype="multipart/form-data",
+                  enctype="multipart/form-data" ,
                   onsubmit="return confirm('Are you sure you want to delete this product?');"
                   }))>
-                
+
                 <input type="hidden" name="id" value="@product.ProductID"/>
                 <button type="submit" class="IntBtn ProductEdits deleteButton">&times;</button>
             </form>
-            
-            
+
+
             <a href="/Product/UpdateProduct/@product.ProductID"><img class="EditProduct IntBtn ProductEdits" src="/Images/Edit.png" alt="Edit"></a>
             <span id="Price">$@priceS</span>
         </div>

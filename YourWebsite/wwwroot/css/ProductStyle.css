@@ -22,10 +22,24 @@ a ._product{
 
     border-radius: 5px;
 
+    transition: opacity 0.3s ease-in-out;
 }
-.ProductImage:hover{
-    width: 300px;
+
+.ProductImageContainer {
+    position: relative;
 }
+
+.HoverImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.ProductImageContainer:hover .HoverImage {
+    opacity: 1;
+}
+
 .Product{
     color: black;
     position-anchor: auto;
@@ -40,6 +54,20 @@ a ._product{
         text-decoration: none;
     }
 }
+
+.ProductBackground{
+    border-radius: 10px;
+    border: 5px solid #97e497;
+    width: 310px;
+    box-shadow: 10px 10px #cfcfcf;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.ProductBackground:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 #cfcfcf;
+}
+
+
 .SecondaryImage{
     width: 300px;
     position-anchor: auto;

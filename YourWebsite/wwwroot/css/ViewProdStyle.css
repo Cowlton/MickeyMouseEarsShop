@@ -6,10 +6,19 @@
     gap: 40px;
     align-items: flex-start;
 }
-
 .product-gallery {
-    width: 400px;
+    width: 25rem;
     flex-shrink: 0;
+}
+@media (max-width: 995px) {
+    .product-gallery {
+        width: 20rem;
+    }
+}
+@media (max-width: 768px) {
+    .product-gallery {
+        width: 15rem;
+    }
 }
 
 .product-info {
@@ -18,9 +27,13 @@
 }
 
 .product-price {
-    font-size: 24px;
+    font-size: 2.5rem;
     font-weight: bold;
     color: #333;
+}
+.price-cents{
+    font-size: 1.5rem;
+    margin-left: -10px;
 }
 
 /* Slideshow container */
@@ -43,23 +56,36 @@
     width: auto;
     margin-top: -22px;
     padding: 16px;
-    color: white;
+    color: black;
     font-weight: bold;
     font-size: 18px;
     transition: 0.6s ease;
-    border-radius: 0 3px 3px 0;
     user-select: none;
 }
 
 /* Position the "next button" to the right */
 .next {
-    right: 0;
-    border-radius: 3px 0 0 3px;
+    right: -20px;
+    border-radius: 0 10px 10px 0;
+}
+.prev {
+    left: -20px;
+    border-radius: 10px 0 0 10px;
 }
 
 /* On hover, add a black background color with a little bit see-through */
 .prev:hover, .next:hover {
     background-color: rgba(0,0,0,0.8);
+    color: white;
+}
+.SlideShowImage{
+    border-radius: 10px;
+    border: 5px solid #97e497;
+}
+.Line{
+    border: none; 
+    border-top: 2px solid black;
+    width: 100%;
 }
 
 /* Caption text */
@@ -91,7 +117,7 @@
     background-color: #bbb;
     border-radius: 50%;
     display: inline-block;
-    transition: background-color 0.6s ease;
+    transition: background-color 0.2s ease;
 }
 
 .active, .dot:hover {
@@ -101,11 +127,54 @@
 /* Fading animation */
 .fade {
     animation-name: fade;
-    animation-duration: 1.5s;
+    animation-duration: 1s;
     animation-fill-mode: forwards;
 }
 
 @keyframes fade {
     from {opacity: .4}
     to {opacity: 1}
+}
+
+.BuyingOptions{
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #c1c1c1;
+}
+.AddToCart{
+    background-color: #fdd614;
+}
+.BuyNow{
+    margin-top: 6px;
+    background-color: #fda31c;
+}
+.BuyNow,.AddToCart{
+    border-radius: 15px;
+
+    width: 100%;
+    padding: 4px 4px;
+    color: black;
+    border:none;
+    transition: 0.2s;
+}
+.BuyNow:hover{
+    transform: scale(1.1);
+    background-color: #f49c16;
+}
+.AddToCart:hover{
+    transform: scale(1.1);
+    background-color: #f4ce0f;
+}
+
+.buttons{
+    text-align: center;
+    padding: 10px 4px;
+}
+#quantity{
+    width: 60px;
+    border-radius: 0 8px 8px 0;
+}
+.stockWarning{
+    color: #cd0000;
+    font-weight: bold;
 }
