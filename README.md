@@ -8,3 +8,6 @@ The admin can add products upload images update products delete products and rem
 I had added a lot of the basics before working on the website for Terra the Hack club event I am logging hours for.
 
 Images are uploaded into the images folder and by storing their filename into a images database I can find the images for each product and display them in a slideshow. I also assign primary and secondary images to each product so that you can hover over the products and see another image.
+
+
+demo video link https://drive.google.com/file/d/1YfA7jrjxBymZqoFpuOwWN_SBtk2d-m-3/view?usp=sharing
