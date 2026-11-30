@@ -1,5 +1,8 @@
 This is a website I am Making for my sister.
 
+how to run (you can't)
+Come to my house and use it on my computer because I am using a SQL database in order to store product information.
+
 This application utilizes C# ASP.NET Dapper SQL and JavaScript to create a clean and functional shopping website.
 There is mostly admin functionality right now, but I am working to add much more.
 
