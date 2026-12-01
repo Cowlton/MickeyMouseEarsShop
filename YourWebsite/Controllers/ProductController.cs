@@ -281,8 +281,5 @@ namespace YourWebsite.Controllers
             return RedirectToAction("ViewProduct", new { id = product.ProductID });
         }
         
-
-        
-        
     }
 }

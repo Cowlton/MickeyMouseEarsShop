@@ -1,8 +1,9 @@
-
+console.log("loaded DeleteScript");
 document.addEventListener("click", function (event) {
-    const button = event.target.closest(".remove-btn .OldImage");
-
+    const button = event.target.closest(".remove-btn, .OldImage");
+    console.log("clicked");
     if (!button) return;
+    console.log("pressed delete");
 
     const imageName = button.dataset.imageName;
     const deleteInput = document.getElementById("imagesToDelete");

@@ -7,18 +7,9 @@ function toggleNewProduct() {
     const button = document.getElementById('editButn');
     link.style.display = link.style.display === 'inline' ? 'none' : 'inline';
     button.style.borderRadius = link.style.display === 'inline' ? '0 7px 7px 0' : '7px';
-    const deleteButtons = document.querySelectorAll('.deleteButton');
-    for (let i = 0; i < deleteButtons.length; i++) {
-        const button = deleteButtons[i];
-
-        button.style.display =
-            button.style.display === 'inline' ? 'none' : 'inline';
-    }
-
-    const editButtons = document.querySelectorAll('.EditProduct');
+    const editButtons = document.querySelectorAll('.ProductEdits');
     for (let i = 0; i < editButtons.length; i++) {
         const button = editButtons[i];
-
         button.style.display =
             button.style.display === 'inline' ? 'none' : 'inline';
     }
@@ -77,6 +68,7 @@ function addImageToGallery(file) {
         const removeBtn = document.createElement('button');
         removeBtn.classList.add('remove-btn');
         removeBtn.classList.add('IntBtn');
+        removeBtn.classList.add('xButton');
         removeBtn.innerHTML = '&times;';
         removeBtn.title = 'Remove image';
         

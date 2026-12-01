@@ -7,6 +7,20 @@
     <title>View Product</title>
     <link rel="stylesheet" href="/css/ViewProdStyle.css" asp-append-version="true"/>
 </head>
+<div id="EditButtons">
+    <hr class="Line ProductEdits">
+    <form asp-controller="Product" asp-action="RemoveProduct" method="post"
+          new {
+          enctype="multipart/form-data" ,
+          onsubmit="return confirm('Are you sure you want to delete this product?');"
+          }))>
+
+        <input type="hidden" name="id" value="@Model.ProductID"/>
+        <button type="submit" class="xButton IntBtn deleteButton ProductEdits">&times;</button>
+    </form>
+    <hr class="Line ProductEdits">
+</div>
+<br>
 <div class="product-layout">
     <div class="product-gallery">
         <div class="slideshow-container">

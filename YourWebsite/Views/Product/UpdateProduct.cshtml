@@ -49,7 +49,7 @@
             <div class="image-wrapper">
                 <img src="@Url.Content("/Images/" + item.ImageName)" alt="Product image" style="width:100%"/>
                
-                <button type="button" class="remove-btn IntBtn OldImage" data-image-name="@item.imageID">&times;</button>
+                <button type="button" class="xButton remove-btn OldImage IntBtn" data-image-name="@item.imageID">&times;</button>
                 
                 <div class="checkboxes">
                     <label>
@@ -70,3 +70,5 @@
 
     <input type="submit" value="Update" class="btn btn-primary" />
 }
+
+<script src="/js/DeleteImage.js" asp-append-version="true"></script>
